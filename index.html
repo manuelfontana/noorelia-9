@@ -314,6 +314,8 @@ dialog p{font-size:14px}
 .toast{position:fixed;inset-block-end:var(--s5);inset-inline-start:var(--s5);z-index:30;max-width:440px;background:var(--ink);color:var(--paper);padding:var(--s3) var(--s4);font-size:14px;animation:retype var(--retype) both}
 .toast[hidden]{display:none}
 
+/* l'arabo si scrive legato: la spaziatura tra lettere lo spezzerebbe */
+:lang(ar) *{letter-spacing:normal!important}
 @keyframes retype{from{opacity:0;transform:translateX(-14px)}to{opacity:1;transform:none}}
 @keyframes retype-rtl{from{opacity:0;transform:translateX(14px)}to{opacity:1;transform:none}}
 [dir="rtl"] .cc,[dir="rtl"] .tr-state,[dir="rtl"] .slip,[dir="rtl"] .toast,[dir="rtl"] .day:has(.was),[dir="rtl"] .save.flash{animation-name:retype-rtl}
