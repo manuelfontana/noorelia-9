@@ -284,7 +284,7 @@ textarea.ink{resize:vertical;min-height:72px;line-height:1.4}
 .guest>h2{font:700 15px var(--mono);letter-spacing:.08em}
 :lang(it) .guest>h2,:lang(en) .guest>h2,:lang(es) .guest>h2,:lang(fr) .guest>h2{text-transform:uppercase}
 .guest>p{font-size:13px}
-.tgram{background:var(--paper);padding:var(--s4) var(--s5);clip-path:polygon(0 3px,6% 0,22% 2px,48% 0,71% 3px,100% 0,100% calc(100% - 2px),83% 100%,57% calc(100% - 3px),31% 100%,12% calc(100% - 2px),0 100%)}
+.tgram{background:var(--paper);padding:var(--s4) var(--s5);clip-path:polygon(0 0,100% 5px,100% 100%,0 calc(100% - 5px))}
 .tgram h3{display:flex;align-items:center;justify-content:space-between;font:700 12px var(--mono);letter-spacing:.1em;color:var(--grey);margin-block-end:var(--s3)}
 :lang(it) .tgram h3,:lang(en) .tgram h3,:lang(es) .tgram h3,:lang(fr) .tgram h3{text-transform:uppercase}
 .tgram .stamp{margin:0}
@@ -318,9 +318,30 @@ dialog p{font-size:14px}
 @keyframes retype-rtl{from{opacity:0;transform:translateX(14px)}to{opacity:1;transform:none}}
 [dir="rtl"] .cc,[dir="rtl"] .tr-state,[dir="rtl"] .slip,[dir="rtl"] .toast,[dir="rtl"] .day:has(.was),[dir="rtl"] .save.flash{animation-name:retype-rtl}
 
-/* modalità leggera: niente animazioni, transizioni né ombre */
-.lite *,.lite *::before,.lite *::after{animation:none!important;transition:none!important;box-shadow:none!important}
-.lite .day.today{outline:2px solid var(--ink);outline-offset:-3px}
+.lite-banner .btn-quiet{color:var(--ink);border-color:var(--ink)}
+.lite-banner .btn-quiet:hover{background:var(--ink);color:var(--paper)}
+
+/* modalità leggera: niente animazioni, transizioni né ombre; niente trame, font del progetto, ritagli
+   e intestazione fissa. Le regole restano distinte dal bordo (pieno, tratteggiato, doppio) e dalla parola. */
+.lite *,.lite *::before,.lite *::after{animation:none!important;transition:none!important;box-shadow:none!important;text-shadow:none!important}
+.lite{--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+.lite .top,.lite .col-page{position:static}
+.lite .tgram{clip-path:none;border:1px solid var(--ink)}
+.lite .plate::before,.lite .blk::before,.lite .rq::before{display:none}
+.lite .plate,.lite .rq,.lite .blk{padding-inline-start:var(--s3)}
+.lite .plate{border-inline-start-width:4px}
+.lite .blk{border-color:var(--red)}
+.lite .day{min-height:58px;padding:4px 6px}
+.lite .day:hover{border-width:1px;padding:4px 6px}
+.lite .day .pv{font-size:15px}
+.lite .day.period{background:var(--white);border-style:double;border-width:3px;padding:2px 4px}
+.lite .day.blocked{background:var(--white)}
+.lite .day.today{outline:2px solid var(--ink);outline-offset:-4px}
+.lite .legend [data-focus^="p:"] .sw{background:var(--white);border-style:double;border-width:3px}
+.lite .sw.blocked{background:var(--white)}
+.lite .days.focusing .day:not(.match){opacity:1}
+.lite .cc{font-size:34px}
+.lite .stamp{transform:none}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 @media (max-width:1279px){
   .view-listino{grid-template-columns:360px minmax(0,1fr)}

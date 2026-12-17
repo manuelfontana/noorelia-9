@@ -679,10 +679,10 @@ function renderCalendar() {
   lg.push('<li data-focus="blocked"><span class="sw blocked"></span><span><b>' + esc(t('cal.blocked')) + '</b></span></li>');
   if (last && last.changed.size) lg.push('<li data-focus="changed"><span class="sw changed">' + icon('i-tick') + '</span><span>' + esc(t('cal.changedLegend')) + '</span></li>');
 
-  // linguette: 18 mesi dal mese corrente (in modalità leggera senza i segni, che chiederebbero di calcolare tutti i mesi)
+  // linguette: 18 mesi dal mese corrente; in modalità leggera non si disegnano (si disegna solo il mese visibile)
   const startYm = monthOf(today);
   let tabs = '';
-  for (let k = 0; k < 18; k++) {
+  for (let k = 0; k < (lite.on ? 0 : 18); k++) {
     const m = addMonths(startYm, k);
     let marks = '', lbl = D.monthYear(m);
     if (!lite.on) {
@@ -709,7 +709,7 @@ function renderCalendar() {
       '<p class="cal-note">' + esc(t('cal.note')) + '</p>' +
       '<p class="cal-hint">' + esc(t('cal.hint')) + '</p>' +
     '</section>' +
-    '<nav class="index-tabs" aria-label="' + esc(t('cal.goMonth')) + '">' + tabs + '</nav>';
+    (lite.on ? '' : '<nav class="index-tabs" aria-label="' + esc(t('cal.goMonth')) + '">' + tabs + '</nav>');
 }
 function focusRule(key) {
   const days = $('.days');
