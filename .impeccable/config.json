@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "side-tab",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-17T18:00:01.320Z",
+        "reason": "builder decision: the only remaining side-tab hit is the 3px double red rule under section headings/month title, the ledger's printed double ruling named in the direction contract OWN-WORLD; no card side accents exist in the file"
+      }
+    ]
+  }
+}

@@ -1,0 +1,5 @@
+.DS_Store
+# artefatti locali degli strumenti di design (cache, log, catture di prova)
+.impeccable/hook.cache.json
+.impeccable/questions/
+.impeccable/review/

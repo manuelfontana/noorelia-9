@@ -1,0 +1,130 @@
+{
+  "title": "Scegli il mondo visivo del listino",
+  "question": "Il sorteggio ha assegnato \"Quadro di comando\". Tienilo, prendi un'alternativa o rilancia.",
+  "options": [
+    {
+      "id": "assigned",
+      "label": "Quadro di comando",
+      "kicker": "IL SORTEGGIO",
+      "lineage": "Quadri elettrici in lamiera grigia RAL 7035, etichette Dymo, spie a LED",
+      "thesis": "Il listino come quadro di comando del covo: ogni regola è un modulo etichettato, ogni notte una spia che dice quale regola l'ha accesa.",
+      "palette": ["#DADBD5", "#1B1D1F", "#F2A900", "#E0301E", "#2E9E4F"],
+      "materials": ["lamiera verniciata grigio quadro", "nastro Dymo in rilievo", "spie colorate", "finestra display scura per i totali"],
+      "viewport": "Barra alta con covo, schede Listino/Simulazione e Ripristina; a sinistra i moduli regola impilati; a destra la matrice-calendario con prezzo e spia per ogni notte.",
+      "risk": "Se la metafora si allarga diventa costume: Dymo solo sui titoli dei moduli, i dati restano testo pulito e leggibile.",
+      "raised": [
+        {"from": "Tabellone a palette", "raise": "Le celle del calendario non si spostano mai: cambia solo la cifra, e la notte toccata da una modifica resta marcata finché non ne fai un'altra."},
+        {"from": "Catalogo personaggi", "raise": "Ogni periodo ha la sua targhetta fissa: nome, date, prezzo, una riga di nota e il suo colore di spia."},
+        {"from": "Copertina catalogo Factory", "raise": "Un solo protagonista per vista: nel listino il calendario, nella simulazione la striscia delle voci."},
+        {"from": "Tessere Metro", "raise": "Zero cornici decorative: lo stato lo dicono spie e testo, non scatole."}
+      ]
+    },
+    {
+      "id": "model-pick",
+      "label": "Libro mastro",
+      "kicker": "IMPECCABLE’S PICK",
+      "lineage": "Registri contabili a righe con colonne rosse e inchiostro blu",
+      "thesis": "Ogni notte è una riga del registro, ogni regola una colonna: il totale si legge come una partita chiusa con doppia riga.",
+      "palette": ["#E4EBDD", "#C8463D", "#22385A", "#141414"],
+      "materials": ["carta a righe verdina", "rigatura rossa", "inchiostro blu", "tela nera di copertina"],
+      "viewport": "Il calendario come pagina di registro mensile; le regole in colonna d'intestazione; la simulazione come partita con dare/avere.",
+      "risk": "Familiare: è dove atterrano molti strumenti di conti, e scivola facilmente nel cliché carta-e-serif."
+    },
+    {
+      "id": "challenger-gate-board",
+      "label": "Carta d'imbarco e tabellone",
+      "verdict": "competitive",
+      "lineage": "Carte d'imbarco a segmenti e tabelloni partenze",
+      "thesis": "La simulazione come carta d'imbarco a segmenti; il calendario come tabellone che segnala ogni prezzo cambiato.",
+      "palette": ["#F4F4F2", "#121417", "#FF5A1F", "#6B7076"],
+      "materials": ["cartoncino a segmenti", "cifre tabulari", "blocco scansionabile monospazio"],
+      "viewport": "Il soggiorno simulato come una carta divisa in segmenti etichettati (arrivo, partenza, ospiti, totale) accanto al tabellone delle notti.",
+      "case": "Si fonde bene sulla simulazione e regge la chiarezza; perde sull'identificazione: chi si nasconde evita gli aeroporti.",
+      "risk": "Il calendario mensile non è una classifica: forzarlo a tabellone ne riduce la leggibilità.",
+      "hero": "https://impeccable.style/worlds/cards/vernacular-ephemera-boarding-pass-and-gate-board-hero.webp",
+      "board": "https://impeccable.style/worlds/cards/vernacular-ephemera-boarding-pass-and-gate-board.webp"
+    },
+    {
+      "id": "challenger-wayfinding",
+      "label": "Segnaletica gialla da terminal",
+      "verdict": "competitive",
+      "lineage": "Segnaletica aeroportuale a bande gialle",
+      "thesis": "Ogni passaggio del listino come un incrocio segnalato: una banda gialla, le scelte avanti, i numeri in grande.",
+      "palette": ["#FFD100", "#111111", "#FFFFFF", "#3A3A3A"],
+      "materials": ["pannelli gialli sospesi", "sans umanista nera", "pittogrammi bianchi su quadrati neri"],
+      "viewport": "Bande gialle per sezione, prezzi monumentali, la simulazione come catena di decisioni arrivo → partenza → ospiti → totale.",
+      "case": "Regge la chiarezza dei passaggi; perde sull'identificazione: è il linguaggio dei luoghi più sorvegliati.",
+      "risk": "Il giallo pieno su molte sezioni affatica in un uso da gestionale.",
+      "hero": "https://impeccable.style/worlds/cards/wayfinding-cartography-signage-terminal-yellow-wayfinding-hero.webp",
+      "board": "https://impeccable.style/worlds/cards/wayfinding-cartography-signage-terminal-yellow-wayfinding.webp"
+    },
+    {
+      "id": "challenger-split-flap",
+      "label": "Tabellone a palette",
+      "verdict": "declined",
+      "lineage": "Tabelloni a palette delle stazioni",
+      "thesis": "Le notti come righe di un tabellone che scatta lettera per lettera.",
+      "palette": ["#141414", "#F2F2F2", "#F0A020", "#B3261E"],
+      "materials": ["palette nere", "telaio in acciaio", "spie ambra"],
+      "viewport": "Il calendario come tabellone scuro a celle fisse.",
+      "case": "Perde su entrambi gli assi: scuro e teatrale su un portatile di giorno.",
+      "risk": "L'animazione a cascata diventa un trucco.",
+      "kept": "Celle fisse: cambia il contenuto, mai la griglia.",
+      "hero": "https://impeccable.style/worlds/cards/signals-instruments-split-flap-concourse-hero.webp"
+    },
+    {
+      "id": "challenger-character",
+      "label": "Catalogo personaggi",
+      "verdict": "declined",
+      "lineage": "Cataloghi di mascotte su griglia pastello",
+      "thesis": "Ogni regola come un personaggio con targhetta e nota.",
+      "palette": ["#F6D6E0", "#CFE8F7", "#FFFFFF", "#E8483B"],
+      "materials": ["fondi pastello", "bordo bianco", "nastro colorato"],
+      "viewport": "Le regole come figurine in griglia.",
+      "case": "Perde su entrambi gli assi: tono infantile, nessuna chiarezza sui conti.",
+      "risk": "Banalizza un listino dove gli errori costano.",
+      "kept": "Arredo fisso per ogni entità: ogni periodo ha la sua targhetta.",
+      "hero": "https://impeccable.style/worlds/cards/pop-culture-shelf-character-goods-catalog-hero.webp"
+    },
+    {
+      "id": "challenger-saville",
+      "label": "Copertina catalogo Factory",
+      "verdict": "declined",
+      "lineage": "Identità a codici di colore su nero opaco",
+      "thesis": "Le regole come codici colore da decifrare.",
+      "palette": ["#0E0E0E", "#FFFFFF", "#E94E1B", "#2B6CB0"],
+      "materials": ["nero opaco", "linee bianche sottili", "strisce di colore"],
+      "viewport": "Un unico grafico domina il campo nero.",
+      "case": "Perde su entrambi gli assi: i codici al posto delle parole sono l'opposto di ciò che serve.",
+      "risk": "Illeggibile per chi apre lo strumento due volte al mese.",
+      "kept": "Un solo protagonista per vista.",
+      "hero": "https://impeccable.style/worlds/cards/brand-identity-canon-saville-catalog-sleeve-hero.webp"
+    },
+    {
+      "id": "challenger-metro",
+      "label": "Tessere Metro",
+      "verdict": "declined",
+      "lineage": "Interfacce a tessere piatte e minuscole giganti",
+      "thesis": "Il listino come panorama di tessere colorate.",
+      "palette": ["#000000", "#1BA1E2", "#FFFFFF", "#A4C400"],
+      "materials": ["tessere piatte", "minuscole giganti tagliate"],
+      "viewport": "Panorama orizzontale di tessere.",
+      "case": "Perde su entrambi gli assi: titoli tagliati e niente controlli visibili.",
+      "risk": "Nasconde i comandi a chi non li ricorda.",
+      "kept": "Nessuna cornice decorativa.",
+      "hero": "https://impeccable.style/worlds/cards/digital-design-canon-metro-typographic-tiles-hero.webp"
+    }
+  ],
+  "reroll": {"registers": ["safer", "bolder"]},
+  "buildPath": {"value": "code", "toggle": false},
+  "canon": true,
+  "canonCard": {
+    "label": "Lo standard di categoria",
+    "thesis": "Il calendario prezzi delle piattaforme di affitto, fatto con cura.",
+    "palette": ["#FFFFFF", "#1F2328", "#2563EB", "#E5E7EB"],
+    "materials": ["griglia pulita", "schede arrotondate"],
+    "viewport": "Calendario mensile bianco con prezzi nelle celle e impostazioni in un pannello laterale.",
+    "risk": "Indistinguibile da qualunque gestionale."
+  },
+  "steer": true
+}
