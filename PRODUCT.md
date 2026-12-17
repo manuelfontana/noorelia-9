@@ -40,9 +40,14 @@ Listino (rules, per hideout):
 - Blocked dates (hideout unavailable).
 - Calendar showing the price of every night.
 - Fictional game mechanics: hand-typed CovoCoin exchange rate (payment is crypto-only); transfer password and meeting time. The hideout's address is never shown or stored.
+- Fictional club (invented name, default "Amici degli amici"): discount on nights applied after the long-stay discount, plus special requests free for members.
+- Special requests in invented slang: expression(s) → plain meaning → price per stay; recognised in the guest's free text from a fixed per-hideout list (no AI).
 
 Simulation (separate function): choose arrival, departure, number of guests; see what the guest would pay, item by item.
-- Also shows the total in CovoCoin and a "Trasferimento" section that reveals meeting time and password only on the arrival day; an optional "today" date lets the manager test every case.
+- Two columns: the manager's inputs and bill on one side, "Cosa vede l'ospite" on the other with a Payment card (CovoCoin total, simulated, no pay button) and a Transfer card that reveals meeting time and password only on the arrival day; an optional "today" date lets the manager test every case.
+- Club checkbox and free-text special requests.
+
+Light mode: switches on automatically on slow or unstable connections (Network Information API where available, slow page load, offline); manual toggle. A service worker caches the app for offline use; 150 KB compressed budget.
 
 Calculation rules, validations, simulation behavior and verification examples: see `BRIEF.md` (single source, user-approved via grilling, 2026-12-17). Weekend nights are configurable per hideout (default Friday and Saturday nights).
 

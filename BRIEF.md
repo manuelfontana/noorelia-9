@@ -9,12 +9,16 @@ Chi affitta un covo a chi non vuole farsi trovare decide il prezzo notte per not
 Questa è la schermata prezzi di un gestionale per piccoli gestori di covi. Il gestore può avere più covi e sceglie dall'intestazione su quale lavorare. Ci sono due viste:
 
 - **Listino**: il gestore imposta tutte le regole del covo e vede in un calendario il prezzo di ogni notte.
-- **Simula soggiorno**: il gestore fa finta di essere un latitante, prova un soggiorno e vede voce per voce quanto pagherebbe.
+- **Simula soggiorno**: il gestore fa finta di essere un latitante, prova un soggiorno e vede voce per voce quanto pagherebbe. Accanto al conto vede come l'ospite riceverebbe pagamento e trasferimento.
 
-Nel mondo dei covi valgono due regole, entrambe di fantasia: niente pagamenti reali, niente quotazioni crypto reali, niente indirizzi reali.
+Nel mondo dei covi valgono queste regole, tutte di fantasia: niente pagamenti reali, niente quotazioni crypto reali, niente indirizzi reali, niente organizzazioni reali, niente gergo criminale reale.
 
 - Si paga solo in **CovoCoin**, una moneta inventata. I prezzi restano nella valuta del covo e il gestore scrive a mano il cambio.
 - L'indirizzo del covo non compare e non si salva da nessuna parte. Il giorno dell'arrivo qualcuno incontra l'ospite all'orario stabilito e gli chiede la **parola d'ordine**: solo chi la dice giusta viene portato al covo.
+- Chi è iscritto al **club** del covo (un club inventato, all'inizio «Amici degli amici») ha uno sconto e alcune richieste speciali gratis.
+- Le **richieste speciali** si fanno in gergo: l'ospite scrive «un caffè corretto» e il covo capisce «colazione portata al covo».
+
+Su una connessione lenta o instabile l'app passa da sola alla **modalità leggera**.
 
 Due principi guidano ogni scelta:
 
@@ -35,9 +39,9 @@ Dove e come la usa:
 ## Covi
 
 - L'app gestisce più covi, senza un numero massimo.
-- Ogni covo ha un listino tutto suo: dati del covo, valuta, prezzi, notti weekend, periodi, regole di soggiorno, cambio CovoCoin, trasferimento (parola d'ordine e orario), date bloccate e calendario. Tra i covi non si condivide niente. Solo la lingua dell'interfaccia vale per tutta l'app.
+- Ogni covo ha un listino tutto suo: dati del covo, valuta, prezzi, notti weekend, periodi, regole di soggiorno, club, richieste speciali, cambio CovoCoin, trasferimento (parola d'ordine e orario), date bloccate e calendario. Tra i covi non si condivide niente. Solo la lingua dell'interfaccia vale per tutta l'app.
 - Il selettore del covo sta nell'intestazione di entrambe le viste. Listino, calendario e simulazione lavorano sempre sul covo selezionato.
-- **Nuovo covo** duplica il covo selezionato, compresi periodi, date bloccate e parola d'ordine, con il nome «Copia di Il fienile». Se quel nome esiste già: «Copia di Il fienile (2)», poi «(3)» e così via.
+- **Nuovo covo** duplica il covo selezionato, compresi periodi, date bloccate, club, richieste speciali e parola d'ordine, con il nome «Copia di Il fienile». Se quel nome esiste già: «Copia di Il fienile (2)», poi «(3)» e così via.
 - **Elimina covo** chiede conferma. L'ultimo covo rimasto non si può eliminare: il pulsante è disattivato e spiega perché.
 - Il nome del covo è obbligatorio e diverso da quello degli altri covi. Il confronto ignora gli spazi iniziali e finali e non distingue maiuscole e minuscole.
 - All'apertura l'app riparte dall'ultimo covo selezionato.
@@ -69,12 +73,16 @@ Una notte bloccata non cambia prezzo: rende il soggiorno non prenotabile (vedi S
 ```
 totale = somma dei prezzi delle notti
        − sconto lunga latitanza
+       − sconto club
        + supplemento ospiti
+       + richieste speciali
        + pulizia
 ```
 
-- **Sconto lunga latitanza**: si applica solo alla somma dei prezzi delle notti, mai a supplemento e pulizia. Vale lo scaglione con la soglia più alta raggiunta (notti del soggiorno ≥ soglia; «da 7 notti in su» comprende la settima). Gli scaglioni non si sommano.
+- **Sconto lunga latitanza**: si applica solo alla somma dei prezzi delle notti, mai a supplemento, richieste speciali e pulizia. Vale lo scaglione con la soglia più alta raggiunta (notti del soggiorno ≥ soglia; «da 7 notti in su» comprende la settima). Gli scaglioni non si sommano.
+- **Sconto club**: solo se l'ospite è del club. Si applica in sequenza, dopo lo sconto lunga latitanza: percentuale del club × (somma delle notti − sconto lunga latitanza). Esempio: 910 € di notti, −10% lunga latitanza = −91,00 €, poi −5% club su 819 € = −40,95 €. Non tocca mai supplemento, richieste speciali e pulizia.
 - **Supplemento ospiti**: (ospiti − ospiti inclusi) × supplemento × notti, se gli ospiti superano gli inclusi. È uguale per notti base, weekend e di periodo. Non è mai scontato.
+- **Richieste speciali**: somma dei prezzi a soggiorno delle richieste riconosciute (vedi Simulazione). Ogni richiesta conta una volta sola, anche se l'ospite la ripete. Una richiesta «gratis per il club» vale 0 se l'ospite è del club. Non sono mai scontate.
 - **Pulizia**: importo fisso per soggiorno. Non dipende da notti né da ospiti. Non è mai scontata.
 - Non esistono IVA, tassa di soggiorno, caparra, cauzione.
 
@@ -84,7 +92,7 @@ totale = somma dei prezzi delle notti
 - Le valute selezionabili vengono da un dataset fisso nel progetto: le valute in vigore della lista ISO 4217, ognuna con codice e numero di decimali. Sono esclusi metalli preziosi (XAU, XAG, XPT, XPD), codici di prova (XTS, XXX) e unità di conto (come XDR). Il nome della valuta lo dà il browser nella lingua scelta (`Intl.DisplayNames`): CHF diventa «franco svizzero» in italiano, «فرنك سويسري» in arabo.
 - I decimali vengono dal dataset, mai dal browser: per il fiorino ungherese (HUF) il motore `Intl` mostra 0 decimali, la norma ISO ne prevede 2.
 - Tutti i calcoli si fanno in unità minime intere della valuta, senza virgola mobile: centesimi per l'euro, unità per lo yen (0 decimali), millesimi per il dinaro kuwaitiano (3 decimali).
-- Lo sconto si arrotonda all'unità minima della valuta, con la metà per eccesso: 76,025 € → 76,03 €; 16.201,5 JPY → 16.202 JPY.
+- Ogni sconto (lunga latitanza e club) si arrotonda all'unità minima della valuta, con la metà per eccesso: 76,025 € → 76,03 €; 16.201,5 JPY → 16.202 JPY. Lo sconto club si calcola sulle notti già scontate e arrotondate.
 - **Cambiare la valuta di un covo** non converte gli importi, perché servirebbero tassi di cambio esterni. Prima compare la conferma: «I prezzi non vengono convertiti: 100 € diventano 100 CHF. Gli importi con più decimali di quelli ammessi vengono arrotondati.» Prezzi, periodi, pulizia, supplemento e cambio si arrotondano ai decimali della nuova valuta, con la metà per eccesso. Se un prezzo o il cambio arrotondati diventassero 0, il cambio di valuta viene rifiutato e l'app elenca i campi da correggere.
 - Il formato con cui gli importi compaiono è descritto in Lingue e formati.
 
@@ -106,12 +114,20 @@ La vista **Listino** mostra il covo selezionato e contiene, in quest'ordine:
 2. **Prezzi a notte**: prezzo base; prezzo weekend; notti weekend, con 7 caselle (all'inizio venerdì e sabato).
 3. **Periodi**: elenco di periodi con nome, dal, al (notti incluse) e prezzo a notte. Si aggiungono, modificano, eliminano. Un clic su un periodo porta il calendario al mese in cui inizia.
 4. **Regole di soggiorno**: notti minime; scaglioni di sconto (da N notti, X%), aggiungibili ed eliminabili; pulizia (a soggiorno); supplemento (a notte per ogni ospite oltre gli inclusi).
-5. **Pagamento**: un solo campo, `1 CovoCoin = [100,00] €`, sempre nella valuta del covo. Il nome «CovoCoin» è fisso e non si modifica.
-6. **Trasferimento**: parola d'ordine e orario dell'incontro, uguali per tutti i soggiorni del covo.
+5. **Club**: nome del club (inventato, mai quello di un'organizzazione reale) e sconto in percentuale sulle notti. Un solo livello di iscrizione.
+6. **Richieste speciali**: elenco di richieste, che si aggiungono, modificano, eliminano. Ognuna ha:
+   - una o più espressioni in gergo (es. «caffè corretto»);
+   - il significato in chiaro (es. «colazione portata al covo»);
+   - un prezzo a soggiorno, anche 0;
+   - la casella «Gratis per il club».
+
+   Il gergo è inventato e riguarda solo comodità e logistica del soggiorno: niente espressioni reali per droghe, armi o violenza. Le espressioni sono dati del gestore e non si traducono.
+7. **Pagamento**: un solo campo, `1 CovoCoin = [100,00] €`, sempre nella valuta del covo. Il nome «CovoCoin» è fisso e non si modifica.
+8. **Trasferimento**: parola d'ordine e orario dell'incontro, uguali per tutti i soggiorni del covo.
    - La parola d'ordine compare come `••••` con il pulsante «Mostra», perché il gestore lavora spesso dove altri vedono lo schermo. Gli spazi iniziali e finali vengono tolti.
    - L'orario si sceglie con il selettore d'orario del browser e si mostra nel formato della lingua scelta (in italiano `23:00`).
-7. **Date bloccate**: elenco di intervalli con dal, al (notti incluse) e nota facoltativa (es. «blitz in zona»). Si aggiungono, modificano, eliminano. Un blocco può sovrapporsi a un periodo o a un altro blocco: non è un errore.
-8. **Calendario**.
+9. **Date bloccate**: elenco di intervalli con dal, al (notti incluse) e nota facoltativa (es. «blitz in zona»). Si aggiungono, modificano, eliminano. Un blocco può sovrapporsi a un periodo o a un altro blocco: non è un errore.
+10. **Calendario**.
 
 Non esiste un prezzo modificabile sulla singola notte. Per cambiare il prezzo di una notte si crea un periodo di una notte sola.
 
@@ -148,12 +164,16 @@ Non esiste un prezzo modificabile sulla singola notte. Per cambiare il prezzo di
 - Parola d'ordine vuota (anche se fatta solo di spazi) o più lunga di 60 caratteri. I caratteri si contano come li vede una persona: un'emoji vale 1 (`Intl.Segmenter`).
 - Orario dell'incontro vuoto.
 - Nome del covo vuoto o uguale a quello di un altro covo.
-- Campo vuoto o non numerico. Notti, soglie e ospiti sono interi da 1 in su; pulizia e supplemento possono valere 0; prezzi e cambio accettano i decimali della valuta del covo; gli sconti sono percentuali intere.
+- Nome del club vuoto. Sconto club fuori dall'intervallo 0–99% (0 è ammesso: un club che offre solo richieste gratis).
+- Richiesta speciale senza espressioni o senza significato; espressione vuota.
+- Stessa espressione usata due volte nello stesso covo, anche in richieste diverse. Il confronto è quello del riconoscimento (vedi Simulazione): «Caffè corretto» e «caffe corretto» sono la stessa espressione.
+- Campo vuoto o non numerico. Notti, soglie e ospiti sono interi da 1 in su; pulizia, supplemento e prezzo delle richieste possono valere 0; prezzi e cambio accettano i decimali della valuta del covo; gli sconti sono percentuali intere.
 
 ### Avvisi: compaiono accanto al campo, non bloccano
 
 - Periodo o weekend con prezzo sotto il prezzo base.
 - Sconto oltre il 30%.
+- Sconto complessivo sulle notti oltre il 30%, con lo scaglione più alto e il club insieme: 1 − (1 − scaglione) × (1 − club). Con 10% e 5% fa 14,5%; con 10% e 25% fa 32,5% → avviso.
 - Periodo che cade tutto nel passato.
 - Nessuna notte weekend spuntata: il prezzo weekend non si usa.
 - Parola d'ordine uguale a quella di un altro covo. L'avviso compare in entrambi i covi.
@@ -162,49 +182,81 @@ Non esiste un «costo minimo» del covo: il controllo del sottocosto lo fanno il
 
 ## Simulazione
 
-La vista **Simula soggiorno** è una scheda separata, accanto a «Listino», e lavora sul covo selezionato.
+La vista **Simula soggiorno** è una scheda separata, accanto a «Listino», e lavora sul covo selezionato. È divisa in due colonne:
+
+- **A sinistra, il gestore**: i campi, il conto voce per voce e i motivi per cui un soggiorno non è prenotabile.
+- **A destra, «Cosa vede l'ospite»**: i riquadri Pagamento e Trasferimento, che si aggiornano a ogni modifica dei campi o del listino.
+
+In arabo le due colonne si scambiano di posto.
 
 ### Campi
 
 - **Arrivo** e **partenza**: selettore di data del browser. Si possono simulare anche date passate. Nessun massimo di notti.
 - **Ospiti**: da 1 al numero massimo del covo; un valore oltre il massimo non si può scegliere.
+- **Ospite del club**: casella «L'ospite è del club Amici degli amici», con il nome del club del covo. L'iscrizione non si verifica: è una prova.
+- **Richieste speciali**: testo libero, scritto come lo scriverebbe l'ospite (vedi Riconoscimento del gergo).
 - **Oggi (per la prova)**: data facoltativa che serve solo a provare il trasferimento.
   - Se è vuota vale la data reale del portatile. Accanto al campo compare «Vuoto: si usa la data di oggi, 17/12/2026», con la data nel formato della lingua. Il testo sta accanto e non dentro perché il selettore di data del browser non accetta testo di esempio.
   - Il pulsante «Prova il giorno dell'arrivo» la imposta uguale all'arrivo.
-  - Cambia solo la sezione Trasferimento. Le notti grigie del calendario e l'avviso «periodo nel passato» usano sempre la data reale.
-- All'apertura dell'app i campi sono compilati con 28/07/2027 → 04/08/2027, 6 ospiti (o il massimo del covo selezionato, se è più basso), «Oggi» vuoto. Nel «Fienile» è un solo soggiorno che attiva tutte le regole.
-- I campi, compreso «Oggi», restano quando si passa da una scheda all'altra o da un covo all'altro, così si cambia il listino e si torna a vedere il nuovo totale. Non restano da un'apertura all'altra.
+  - Cambia solo il riquadro Trasferimento. Le notti grigie del calendario e l'avviso «periodo nel passato» usano sempre la data reale.
+- All'apertura dell'app i campi sono compilati con 28/07/2027 → 04/08/2027, 6 ospiti (o il massimo del covo selezionato, se è più basso), club non spuntato, richieste vuote, «Oggi» vuoto. Nel «Fienile» è un solo soggiorno che attiva tutte le regole di prezzo.
+- Tutti i campi restano quando si passa da una scheda all'altra o da un covo all'altro, così si cambia il listino e si torna a vedere il nuovo totale. Non restano da un'apertura all'altra.
 
 ### Conto voce per voce
 
-Le notti sono raggruppate per regola, con le date accanto (giorno e mese abbreviato nella lingua scelta). Seguono sconto, supplemento, pulizia, totale nella valuta del covo e importo da pagare in CovoCoin. Le voci che valgono zero (nessuno sconto, nessun ospite oltre gli inclusi) non compaiono. Esempio in italiano per «Il fienile»:
+Ordine delle righe: notti raggruppate per regola con le date accanto (giorno e mese abbreviato nella lingua scelta), sconto lunga latitanza, sconto club, supplemento, richieste speciali, pulizia, totale nella valuta del covo, importo da pagare in CovoCoin. Le voci che valgono zero perché non si applicano (nessuno sconto, ospite non del club, nessun ospite oltre gli inclusi, nessuna richiesta) non compaiono. Una richiesta gratis per il club invece compare, a 0, con il prezzo normale barrato.
+
+Esempio in italiano per «Il fienile»: soggiorno E1, ospite del club, richieste «Un caffè corretto e un ombrello nero, grazie».
 
 ```
 2 notti base (28–29 lug)           × 100 €     200,00 €
 2 notti weekend (30–31 lug)        × 130 €     260,00 €
 3 notti Caccia all'uomo (1–3 ago)  × 150 €     450,00 €
 Sconto lunga latitanza −10% (7 notti)          −91,00 €
+Sconto club Amici degli amici −5%              −40,95 €
 Supplemento 2 ospiti oltre il 4° × 7 notti     210,00 €
+«caffè corretto»: colazione portata al covo
+                  inclusa nel club (15,00 € barrato)  0,00 €
+«ombrello nero»: arrivo dopo mezzanotte         20,00 €
 Pulizia delle impronte                          50,00 €
-Totale                                       1.079,00 €
-Da pagare in CovoCoin     10,79 CovoCoin  (1 CovoCoin = 100,00 €)
+Totale                                       1.058,05 €
+Da pagare in CovoCoin     10,59 CovoCoin  (1 CovoCoin = 100,00 €)
 ```
 
-La riga in CovoCoin è quella in evidenza, perché è l'unico modo di pagare. Listino, calendario e righe del conto restano nella valuta del covo.
+Senza club e senza richieste le righe relative spariscono e il totale torna 1.079,00 €. Listino, calendario e righe del conto restano nella valuta del covo.
+
+### Riconoscimento del gergo
+
+- Testo dell'ospite ed espressioni dell'elenco si confrontano dopo la stessa pulizia: tutto in minuscolo, accenti tolti, punteggiatura trasformata in spazi, spazi ripetuti ridotti a uno.
+- Un'espressione è riconosciuta se compare come sequenza di parole intere. Nelle lingue scritte senza spazi (cinese, giapponese) basta che compaia.
+- Se due espressioni si sovrappongono nello stesso punto del testo, vince la più lunga.
+- Ogni richiesta conta una volta sola, anche se l'ospite la ripete o usa due espressioni della stessa richiesta.
+- Sotto il campo compare il testo dell'ospite con le espressioni riconosciute evidenziate.
+  - Nessuna espressione riconosciuta: «Non riconosciuta: la valuta il gestore.»
+  - Almeno una riconosciuta e altro testo intorno: «Il resto del messaggio non ha un prezzo: lo valuta il gestore.»
+- La parte non riconosciuta non ha mai un prezzo. Non esiste interpretazione oltre l'elenco del covo: niente sinonimi automatici, niente intelligenza artificiale.
 
 ### Soggiorno non prenotabile
 
 - Se il soggiorno è sotto le notti minime, supera gli ospiti massimi o contiene notti bloccate, compare l'avviso «Non prenotabile» con tutti i motivi.
-- Il conto, compresa la riga in CovoCoin, resta visibile, segnato «solo indicativo».
+- Il conto, compresa la riga in CovoCoin, resta visibile, segnato «solo indicativo». Anche il riquadro Pagamento è segnato «solo indicativo».
 - «Supera gli ospiti massimi» succede quando il gestore abbassa il massimo nel listino, o passa a un covo più piccolo, dopo aver scelto gli ospiti nella simulazione.
 - Le notti minime sono una sola regola generale del covo, non per periodo.
-- Se la partenza non è dopo l'arrivo, è un errore del campo: non compaiono né il conto né la sezione Trasferimento.
+- Se la partenza non è dopo l'arrivo, è un errore del campo: il conto non compare e i riquadri dell'ospite mostrano solo «Scegli date valide».
 
-### Trasferimento
+### Riquadro Pagamento
 
-Sotto la riga in CovoCoin, la sezione **Trasferimento** prende il posto dell'indirizzo. «Oggi» è una data senza ora: il giorno dell'arrivo la parola d'ordine è visibile per tutto il giorno, non solo dall'orario dell'incontro. Date e orari seguono la lingua scelta. Il primo caso che vale decide (testi in italiano, dati del «Fienile»):
+- In grande, l'importo in CovoCoin: «10,59 CovoCoin».
+- Sotto, il totale nella valuta del covo e il cambio: «= 1.058,05 € · 1 CovoCoin = 100,00 €».
+- «Solo indicativo» se il soggiorno non è prenotabile.
+- In fondo: «Pagamento simulato: nessun pagamento reale.»
+- Niente pulsante «Paga», indirizzo di wallet o codice QR.
 
-| Caso | La sezione mostra |
+### Riquadro Trasferimento
+
+Il riquadro **Trasferimento** prende il posto dell'indirizzo. «Oggi» è una data senza ora: il giorno dell'arrivo la parola d'ordine è visibile per tutto il giorno, non solo dall'orario dell'incontro. Date e orari seguono la lingua scelta. Il primo caso che vale decide (testi in italiano, dati del «Fienile»):
+
+| Caso | Il riquadro mostra |
 |---|---|
 | Soggiorno non prenotabile | Nessun trasferimento: il soggiorno non è prenotabile. |
 | Oggi prima dell'arrivo | La parola d'ordine sarà disponibile il giorno dell'arrivo (28/07/2027) |
@@ -227,8 +279,21 @@ Il giorno dell'arrivo la parola d'ordine compare in chiaro: è proprio quello ch
 - **Arabo**: tutta la pagina si specchia (`dir="rtl"`), calendario compreso, con il lunedì nella colonna più a destra. Il browser gestisce la direzione di numeri e importi dentro il testo.
 - **La settimana parte da lunedì in tutte le lingue**: la funzione del browser che indica il primo giorno della settimana per paese non c'è su tutti i browser.
 - **Limite noto**: i selettori di data e ora sono quelli del browser e seguono la lingua del browser, non quella scelta nell'app.
-- **Dati del gestore mai tradotti**: nomi dei covi, descrizioni, nomi dei periodi, note e parola d'ordine accettano qualsiasi alfabeto e restano come sono stati scritti. Anche i dati di partenza restano in italiano in ogni lingua («Il fienile», «Caccia all'uomo», «Il fieno è asciutto»).
-- **Etichette fisse tradotte** come il resto dell'interfaccia: base, weekend, Sconto lunga latitanza, Pulizia delle impronte, Supplemento, i nomi delle viste e tutti i messaggi. «CovoCoin» resta uguale in ogni lingua.
+- **Dati del gestore mai tradotti**: nomi dei covi, descrizioni, nomi dei periodi, note, nome del club, espressioni in gergo con il loro significato e parola d'ordine accettano qualsiasi alfabeto e restano come sono stati scritti. Anche i dati di partenza restano in italiano in ogni lingua («Il fienile», «Caccia all'uomo», «Il fieno è asciutto»).
+- **Etichette fisse tradotte** come il resto dell'interfaccia: base, weekend, Sconto lunga latitanza, Sconto club, Pulizia delle impronte, Supplemento, «Cosa vede l'ospite», i nomi delle viste e tutti i messaggi. «CovoCoin» resta uguale in ogni lingua.
+
+## Modalità leggera
+
+- Vale per chi apre l'app, cioè il gestore: l'app non ha una parte usata dagli ospiti.
+- **Si attiva da sola** se succede almeno una di queste cose:
+  - Solo su Chrome ed Edge, gli unici browser che offrono la Network Information API: `effectiveType` è `2g` o `slow-2g`, `saveData` è attivo, oppure `rtt` è di 600 ms o più. Il controllo avviene all'apertura e a ogni evento `change` della connessione.
+  - Su tutti i browser: il caricamento della pagina ha richiesto più di 3 secondi (`loadEventEnd` della voce `navigation` della Performance API), oppure il browser è offline (`navigator.onLine` falso o evento `offline`).
+- Una volta attiva resta accesa fino alla prossima apertura dell'app, anche se la connessione migliora: così non si accende e spegne di continuo.
+- **Cosa cambia**: niente animazioni, transizioni né ombre; il calendario disegna solo il mese visibile; il cambio di scheda è immediato. In cima compare «Modalità leggera: connessione lenta» con il pulsante «Disattiva».
+- **Interruttore manuale** «Modalità leggera» nell'intestazione, per accenderla o spegnerla a mano e provarla. Dopo una scelta manuale (interruttore o «Disattiva») il rilevamento automatico si ferma fino alla prossima apertura.
+- **Sempre, per tutti**, anche fuori dalla modalità leggera:
+  - un service worker salva l'app nel browser alla prima visita, così dopo si apre e funziona anche senza rete; una nuova versione pubblicata arriva alla visita successiva;
+  - l'app pesa al massimo 150 KB compressi (gzip) in tutto, dataset delle valute e traduzioni compresi, senza immagini né font esterni.
 
 ## Dati di partenza e ripristino
 
@@ -245,6 +310,15 @@ L'app si apre con due covi. Il covo selezionato è «Il fienile».
 - Pulizia delle impronte: 50 € a soggiorno.
 - Supplemento: 15 € a notte per ogni ospite oltre il quarto.
 - Nessuna data bloccata.
+- Club: «Amici degli amici», sconto 5%.
+- Richieste speciali:
+
+  | Espressione | Significato | Prezzo | Gratis per il club |
+  |---|---|---|---|
+  | «caffè corretto» | colazione portata al covo | 15 € | sì |
+  | «aria di montagna» | uscita sul retro lasciata aperta tutta la notte | 30 € | no |
+  | «ombrello nero» | arrivo dopo mezzanotte | 20 € | no |
+
 - Cambio: 1 CovoCoin = 100 €.
 - Parola d'ordine: «Il fieno è asciutto». Orario dell'incontro: 23:00.
 
@@ -259,6 +333,14 @@ L'app si apre con due covi. Il covo selezionato è «Il fienile».
 - Pulizia delle impronte: 3.000 JPY a soggiorno.
 - Supplemento: 2.000 JPY a notte per ogni ospite oltre il secondo.
 - Data bloccata: notti dall'1 al 3 gennaio 2027, nota «controlli di Capodanno».
+- Club: «Amici degli amici», sconto 10%.
+- Richieste speciali:
+
+  | Espressione | Significato | Prezzo | Gratis per il club |
+  |---|---|---|---|
+  | «botte piena» | scorta di provviste per tutto il soggiorno | 2.500 JPY | no |
+  | «gatto nero» | arrivo dopo mezzanotte | 1.500 JPY | no |
+
 - Cambio: 1 CovoCoin = 15.000 JPY.
 - Parola d'ordine: «La botte è vuota». Orario dell'incontro: 05:30.
 
@@ -321,6 +403,34 @@ E1 nel «Fienile», arrivo 28/07/2027:
 
 Nella «Cantina»: C1 con Oggi 06/01/2027 mostra «Incontro: 06/01/2027 alle 05:30 · Parola d'ordine: «La botte è vuota»».
 
+### Club e richieste speciali
+
+| # | Soggiorno | Club | Richieste scritte dall'ospite | Conto | Totale | CovoCoin |
+|---|---|---|---|---|---|---|
+| E10 | come E1 | sì | — | notti 910 − 91 lunga latitanza − 40,95 club (5% di 819); supplemento 210; pulizia 50 | **1.038,05 €** | **10,39** |
+| E11 | come E1 | sì | «Un caffè corretto e un ombrello nero, grazie» | come E10; caffè corretto 0 (15 barrato, incluso nel club); ombrello nero 20 | **1.058,05 €** | **10,59** |
+| E12 | come E1 | no | «Un caffè corretto e un ombrello nero, grazie» | come E1; caffè corretto 15; ombrello nero 20 | **1.114,00 €** | **11,14** |
+| E13 | come E7 (prezzo base 100,05 €) | sì | — | notti 760,25 − 76,03 − 34,21 club (5% di 684,22 = 34,211); pulizia 50 | **700,01 €** | **7,01** (7,0001 per eccesso) |
+| E14 | come E2 (3 notti) | sì | — | notti 400, nessuno sconto lunga latitanza, − 20,00 club; pulizia 50 | **430,00 €** | **4,30** |
+| C6 | come C1 | sì | «Vorrei la BOTTE PIENA. Gatto nero!» | notti 108.000 − 16.200 − 9.180 club (10% di 91.800); supplemento 14.000; botte piena 2.500; gatto nero 1.500; pulizia 3.000 | **103.620 JPY** | **6,91** |
+
+Riconoscimento del gergo nel «Fienile»:
+
+- «CAFFÈ CORRETTO!!» → riconosciuta (maiuscole, accento e punteggiatura non contano).
+- «caffè corretto, anzi due: caffè corretto» → una sola riga «caffè corretto».
+- «una caffettiera corretta» → «Non riconosciuta: la valuta il gestore.» (contano le parole intere).
+- «Un caffè corretto e un cuscino morbido» → riga «caffè corretto» più «Il resto del messaggio non ha un prezzo: lo valuta il gestore.»
+- Nuova richiesta con l'espressione «Caffe corretto» → errore: espressione già usata in questo covo.
+- Sconto club portato al 25% → avviso: sconto complessivo sulle notti 32,5%.
+
+### Modalità leggera
+
+- Interruttore «Modalità leggera» acceso a mano → niente animazioni né ombre, scritta in cima.
+- Dopo una prima visita, rete impostata su «Offline» negli strumenti per sviluppatori del browser e pagina ricaricata → l'app si apre lo stesso e la modalità leggera è attiva.
+- Su Firefox o Safari con rete lenta → si attiva solo se il caricamento supera 3 secondi.
+- «Disattiva» → resta spenta fino alla prossima apertura, anche se la connessione resta lenta.
+- Build pubblicata: peso totale compresso non oltre 150 KB.
+
 ### Covi, valute e lingue
 
 - «Nuovo covo» con «Il fienile» selezionato crea «Copia di Il fienile», con gli stessi dati; l'avviso «parola d'ordine uguale a quella di un altro covo» compare in entrambi. Una seconda copia si chiama «Copia di Il fienile (2)».
@@ -359,6 +469,9 @@ Nella «Cantina»: C1 con Oggi 06/01/2027 mostra «Incontro: 06/01/2027 alle 05:
 - Invio della parola d'ordine via SMS, email o chat; controllo della parola d'ordine detta dall'ospite; parola d'ordine diversa per ogni soggiorno.
 - Traduzione dei dati inseriti dal gestore; lingue oltre le sei incluse (si aggiungono con un file).
 - Selettori di data e ora fatti su misura; primo giorno della settimana diverso per paese.
+- Più livelli di iscrizione al club; verifica dell'iscrizione; club condivisi tra covi; organizzazioni criminali reali.
+- Interpretazione del testo oltre l'elenco del covo (sinonimi automatici, intelligenza artificiale); gergo reale per droghe, armi o violenza.
+- Modalità leggera per gli ospiti (l'app non ha una parte per loro); ottimizzazione di immagini (l'app non ne ha).
 
 ## Vincoli tecnici
 
@@ -370,3 +483,4 @@ Nella «Cantina»: C1 con Oggi 06/01/2027 mostra «Incontro: 06/01/2027 alle 05:
   - senza React: `index.html` nella radice del progetto, nessun passo di build;
   - con React: progetto Vite standard (`package.json` con lo script `build`, output in `dist`), che Vercel riconosce da solo;
   - niente `vercel.json`: le due viste sono schede nella stessa pagina, senza percorsi nell'URL, quindi non servono regole di riscrittura.
+- **Prestazioni.** Un service worker (`sw.js`, servito dalla radice del sito: nella radice del progetto senza React, in `public/` con Vite) salva l'app nel browser alla prima visita. Peso massimo 150 KB compressi in tutto. Dettagli in Modalità leggera.

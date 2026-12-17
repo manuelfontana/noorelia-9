@@ -1,0 +1,159 @@
+{
+  "title": "Scegli il nuovo mondo visivo del covo",
+  "question": "Il sorteggio ha assegnato «Telegramma». Tienilo, prendi un'alternativa o rilancia. Obiettivo: più ironia sulla finzione e prezzi e totale più leggibili.",
+  "options": [
+    {
+      "id": "assigned",
+      "label": "Telegramma",
+      "kicker": "IL SORTEGGIO",
+      "lineage": "Moduli del telegramma con le strisce della telescrivente incollate e STOP al posto del punto",
+      "thesis": "Ogni prezzo arriva come un telegramma: frasi corte su strisce di carta, STOP in fondo, niente di non detto.",
+      "palette": ["#F2C400", "#FAFAF7", "#141414", "#D0201E"],
+      "materials": ["modulo giallo stampato", "strisce della telescrivente", "timbro rosso a inchiostro", "maiuscole monospazio solo sulle strisce"],
+      "viewport": "Testata nera con covo e schede; a sinistra il gestore con campi e conto in testo normale; a destra la colonna gialla dell'ospite con il telegramma del pagamento e quello del trasferimento.",
+      "risk": "Le maiuscole monospazio stancano: vanno solo sui messaggi; numeri e campi restano in testo normale, o torna il problema di leggibilità.",
+      "raised": [
+        {"from": "Campo di codici a barre (Ikeda)", "raise": "Un solo inchiostro per tutti i numeri, il nero; il colore vive solo sulle strisce delle regole e sul timbro rosso di ciò che toglie o blocca."},
+        {"from": "Atlante stellare", "raise": "Una sola scala di grandezze: i CovoCoin sono il numero più grande della pagina, poi il totale in valuta, poi i prezzi delle notti; nessun altro numero compete."},
+        {"from": "Feed verticale", "raise": "Nella colonna dell'ospite un solo telegramma in primo piano per riquadro, quello che vale per «Oggi»; gli altri stati non compaiono."},
+        {"from": "Catalogo Factory (Saville)", "raise": "Nessuna etichetta ripetuta: il conto nomina la regola una volta e il calendario la richiama con la stessa parola."}
+      ],
+      "wireframe": {"cols": 12, "rows": 10, "regions": [
+        {"label": "testata nera: covo, schede, lingua", "x": 0, "y": 0, "w": 12, "h": 1},
+        {"label": "campi del gestore", "x": 0, "y": 1, "w": 4, "h": 9},
+        {"label": "conto voce per voce", "x": 4, "y": 1, "w": 4, "h": 9},
+        {"label": "telegrammi dell'ospite (giallo)", "x": 8, "y": 1, "w": 4, "h": 9, "accent": true}
+      ]}
+    },
+    {
+      "id": "model-pick",
+      "label": "Televideo",
+      "kicker": "IMPECCABLE’S PICK",
+      "lineage": "Le pagine del Televideo: numeri di pagina, caratteri a blocchi, quattro tasti colorati",
+      "thesis": "Il covo come una pagina di Televideo: P.701 LISTINO, P.702 SIMULA, cifre grandi su fondo nero e quattro tasti colorati per le azioni.",
+      "palette": ["#000000", "#F5F5F5", "#FFE500", "#00C8D7", "#E8231E"],
+      "materials": ["fondo nero", "caratteri a blocchi a doppia altezza", "barra dei tasti rosso, verde, giallo, blu"],
+      "viewport": "Testata con numero di pagina, ora e covo; sotto il calendario come tabella a righe colorate; in fondo i quattro tasti colorati: Listino, Simula, Covi, Ripristina.",
+      "risk": "Familiare e nostalgico: il retro-TV ironico è già usato spesso, e il nero con cinque colori va tenuto rigidissimo o torna il problema dei troppi colori.",
+      "wireframe": {"cols": 12, "rows": 10, "regions": [
+        {"label": "testata P.701 · ora · covo", "x": 0, "y": 0, "w": 12, "h": 1, "accent": true},
+        {"label": "calendario a righe", "x": 0, "y": 1, "w": 8, "h": 8},
+        {"label": "regole a righe", "x": 8, "y": 1, "w": 4, "h": 8},
+        {"label": "tasti colorati", "x": 0, "y": 9, "w": 12, "h": 1, "accent": true}
+      ]}
+    },
+    {
+      "id": "challenger-ticket-wallet",
+      "label": "Libretto di biglietti",
+      "verdict": "competitive",
+      "lineage": "Biglietti aerei a tagliandi degli anni '60 con carta carbone e timbro ANNULLATO",
+      "thesis": "Il soggiorno come libretto di tagliandi: ogni voce un campo a carta carbone, ciò che non vale prende il timbro ANNULLATO.",
+      "palette": ["#1C2C5B", "#D2232A", "#FFFFFF", "#5B3E8C"],
+      "materials": ["tagliandi bianchi a strappo", "numeri viola da carta carbone", "timbro rosso ANNULLATO"],
+      "viewport": "Nella simulazione il conto è un tagliando con campi bordati; a destra la busta dell'ospite con il tagliando del pagamento e quello del trasferimento da staccare il giorno dell'arrivo.",
+      "case": "Fonde bene: il soggiorno è un viaggio e il timbro rende chiaro il non prenotabile; perde sull'identificazione, perché parla di aerei e non di covi. Simile alla «Carta d'imbarco» del giro precedente.",
+      "risk": "Sembra un'app di viaggi qualsiasi se il tono da covo non entra nei testi.",
+      "hero": "https://impeccable.style/worlds/cards/vernacular-ephemera-jet-age-ticket-wallet-hero.webp",
+      "board": "https://impeccable.style/worlds/cards/vernacular-ephemera-jet-age-ticket-wallet.webp",
+      "wireframe": {"cols": 12, "rows": 10, "regions": [
+        {"label": "testata", "x": 0, "y": 0, "w": 12, "h": 1},
+        {"label": "campi", "x": 0, "y": 1, "w": 3, "h": 9},
+        {"label": "tagliando del conto", "x": 3, "y": 1, "w": 5, "h": 9},
+        {"label": "busta dell'ospite", "x": 8, "y": 1, "w": 4, "h": 9, "accent": true}
+      ]}
+    },
+    {
+      "id": "challenger-crouwel-grid",
+      "label": "Griglia a cifre giganti",
+      "verdict": "competitive",
+      "lineage": "Manifesti di Wim Crouwel: cifre costruite su una griglia visibile",
+      "thesis": "Il calendario come griglia di costruzione: ogni notte una cella con il prezzo in cifre enormi, la griglia resta visibile e ordina tutto.",
+      "palette": ["#FFFFFF", "#9DB7E8", "#111111", "#FF5A1F"],
+      "materials": ["carta a quadretti bianca", "cifre costruite a celle", "un solo piano arancione per il totale"],
+      "viewport": "Il calendario occupa la pagina con cifre enormi; le regole sono una colonna stretta a sinistra; il totale della simulazione è un unico blocco arancione.",
+      "case": "Vince sulla chiarezza dei prezzi; perde sull'identificazione: non ha niente del mondo dei covi e l'ironia resta solo nei testi.",
+      "risk": "Freddo, da studio di grafica: la finzione si sente poco.",
+      "hero": "https://impeccable.style/worlds/cards/crouwel-grid-specimen-hero.webp",
+      "board": "https://impeccable.style/worlds/cards/crouwel-grid-specimen.webp",
+      "wireframe": {"cols": 12, "rows": 10, "regions": [
+        {"label": "testata", "x": 0, "y": 0, "w": 12, "h": 1},
+        {"label": "regole", "x": 0, "y": 1, "w": 3, "h": 9},
+        {"label": "calendario a cifre giganti", "x": 3, "y": 1, "w": 9, "h": 7},
+        {"label": "totale arancione", "x": 3, "y": 8, "w": 9, "h": 2, "accent": true}
+      ]}
+    },
+    {
+      "id": "challenger-ikeda",
+      "label": "Campo di codici a barre",
+      "verdict": "declined",
+      "lineage": "Ryoji Ikeda, datamatics",
+      "thesis": "Prezzi come colonne di barre bianche e nere.",
+      "palette": ["#000000", "#FFFFFF"],
+      "materials": ["barre sottili", "numeri monospazio fitti"],
+      "viewport": "Il calendario come campo di barre.",
+      "case": "Perde su entrambi gli assi: il gestore non si riconosce e i prezzi diventano meno leggibili.",
+      "kept": "Un solo inchiostro per i numeri.",
+      "risk": "Illeggibile per chi non è esperto.",
+      "hero": "https://impeccable.style/worlds/cards/ikeda-datamatics-hero.webp"
+    },
+    {
+      "id": "challenger-star-atlas",
+      "label": "Atlante stellare",
+      "verdict": "declined",
+      "lineage": "Carte del cielo con stelle per magnitudine",
+      "thesis": "Le notti come stelle più o meno grandi secondo il prezzo.",
+      "palette": ["#0B1838", "#F2F2EE", "#E0612B"],
+      "materials": ["fondo blu notte", "punti di grandezza diversa"],
+      "viewport": "Il calendario come mappa del cielo.",
+      "case": "Perde su entrambi gli assi: un prezzo letto come grandezza di un punto non è chiaro.",
+      "kept": "Una sola scala di grandezze per i numeri.",
+      "risk": "Bello e vago.",
+      "hero": "https://impeccable.style/worlds/cards/notation-diagram-systems-star-atlas-hero.webp"
+    },
+    {
+      "id": "challenger-vertical-feed",
+      "label": "Feed verticale",
+      "verdict": "declined",
+      "lineage": "Video verticali a tutto schermo",
+      "thesis": "Una notte o un soggiorno per schermata.",
+      "palette": ["#000000", "#FFFFFF"],
+      "materials": ["schermata intera", "icone a destra"],
+      "viewport": "Un elemento alla volta a tutto schermo.",
+      "case": "Perde su entrambi gli assi: su portatile e con il calendario serve vedere tutto il mese insieme.",
+      "kept": "Un solo messaggio in primo piano per riquadro.",
+      "risk": "Nasconde il confronto tra notti.",
+      "hero": "https://impeccable.style/worlds/cards/pop-culture-shelf-vertical-video-feed-surface-hero.webp"
+    },
+    {
+      "id": "challenger-saville",
+      "label": "Catalogo Factory",
+      "verdict": "declined",
+      "lineage": "Copertine di Peter Saville con codici colore al posto dei nomi",
+      "thesis": "Regole indicate da numeri di catalogo e strisce colorate.",
+      "palette": ["#111111", "#FFFFFF", "#E33B2E", "#2E6FE3"],
+      "materials": ["nero opaco", "codici colore"],
+      "viewport": "Ogni regola come voce di catalogo numerata.",
+      "case": "Perde su entrambi gli assi: i codici colore al posto delle parole tolgono chiarezza.",
+      "kept": "Nessuna etichetta ripetuta.",
+      "risk": "Criptico.",
+      "hero": "https://impeccable.style/worlds/cards/brand-identity-canon-saville-catalog-sleeve-hero.webp"
+    }
+  ],
+  "reroll": {"registers": ["safer", "bolder"]},
+  "buildPath": {"value": "code"},
+  "canon": true,
+  "canonCard": {
+    "label": "Lo standard del settore",
+    "thesis": "Il pannello prezzi delle piattaforme di affitto, fatto con cura: fondo bianco, schede arrotondate, un blu per le azioni.",
+    "palette": ["#FFFFFF", "#1F2937", "#2563EB"],
+    "materials": ["griglia pulita", "schede arrotondate"],
+    "viewport": "Barra laterale con le regole, calendario bianco a destra, simulazione come riepilogo di prenotazione.",
+    "risk": "Uguale a tutti gli altri per scelta: la finzione del covo resta solo nelle parole.",
+    "wireframe": {"cols": 12, "rows": 10, "regions": [
+      {"label": "barra", "x": 0, "y": 0, "w": 12, "h": 1},
+      {"label": "regole", "x": 0, "y": 1, "w": 4, "h": 9},
+      {"label": "calendario", "x": 4, "y": 1, "w": 8, "h": 9}
+    ]}
+  },
+  "steer": true
+}
